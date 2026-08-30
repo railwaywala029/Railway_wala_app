@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="manifest" href="manifest.json">
+<title>रेलवे वाला</title>
+<style>
+:root{--navy:#0b1f3a;--blue:#1556a6;--red:#d62828;--yellow:#ffd21c;--green:#16864a;--bg:#f4f7fb;--text:#17202a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text)}
+.app{max-width:520px;margin:auto;background:#fff;min-height:100vh;box-shadow:0 0 28px #0001}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px}.brand .train{font-size:30px}.brand span:last-child{color:var(--red)}
+.iconbtn{border:0;background:#f3f5f8;border-radius:12px;padding:9px;font-size:19px}
+main{padding:14px 14px 88px}.hero{background:linear-gradient(135deg,#0b1f3a,#1556a6);color:white;border-radius:20px;padding:22px 18px;position:relative;overflow:hidden}
+.hero:after{content:"🚆";position:absolute;right:-8px;bottom:-17px;font-size:105px;opacity:.28}.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0 0 15px;line-height:1.45}.cta{background:var(--yellow);color:#111;border:0;border-radius:10px;padding:11px 15px;font-weight:800}
+.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section h2{margin:0;font-size:18px}.section button{border:0;background:none;color:#1556a6;font-weight:700}
+.notice{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e7eaf0;border-radius:15px;padding:12px;box-shadow:0 3px 12px #0000000a}.notice b{display:block}.badge{background:#eaf7ee;color:#16864a;padding:5px 7px;border-radius:8px;font-size:11px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.card{border:1px solid #e7eaf0;border-radius:16px;padding:13px 7px;background:#fff;min-height:105px;text-align:center;box-shadow:0 3px 10px #00000008}.emoji{font-size:29px}.card b{display:block;margin-top:7px;font-size:13px}.card small{display:block;color:#667085;margin-top:4px;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b1f3a;color:white;border-radius:14px;padding:13px;text-align:center}.stat b{font-size:20px;display:block;color:var(--yellow)}.stat small{opacity:.8}
+.quiz{border:1px solid #e7eaf0;border-radius:17px;padding:15px}.options{display:grid;gap:8px;margin-top:12px}.opt{padding:12px;border:1px solid #d9dee7;border-radius:10px;background:white;text-align:left}.opt.correct{background:#e7f7ee;border-color:#16864a}.hidden{display:none}
+.page-title{font-size:24px;margin:5px 0 15px}.list{display:grid;gap:10px}.listitem{background:white;border:1px solid #e7eaf0;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}.listitem .i{font-size:28px}.listitem b{display:block}.listitem small{color:#667085}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid #ddd;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:20}.nav{border:0;background:none;font-size:11px;color:#5c6675}.nav span{display:block;font-size:22px;margin-bottom:2px}.nav.active{color:var(--red);font-weight:800}
+.footer-note{background:#0b1f3a;color:white;border-radius:17px;padding:17px;margin-top:18px;text-align:center}.footer-note strong{color:var(--yellow)}
+.search{width:100%;padding:12px 14px;border:1px solid #dfe3ea;border-radius:12px;margin-bottom:12px;font-size:15px}
+@media(min-width:700px){body{padding:20px}.app{border-radius:22px;overflow:hidden}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="train">🚆</span><span>रेलवे <span>वाला</span></span></div><button class="iconbtn" onclick="showPage('updates')">🔔</button></header>
+
+<main id="home" class="page">
+<section class="hero"><h1>आपका सपना<br>रेलवे नौकरी</h1><p>सही जानकारी • सही दिशा • पक्की तैयारी</p><button class="cta" onclick="showPage('study')">आज की तैयारी शुरू करें</button></section>
+
+<div class="section"><h2>🔔 लेटेस्ट रेलवे अपडेट</h2><button onclick="showPage('updates')">सभी देखें ›</button></div>
+<div class="notice"><div style="font-size:28px">📢</div><div style="flex:1"><b>RRB NTPC • भर्ती एवं परीक्षा अपडेट</b><small>आधिकारिक नोटिस देखकर जानकारी अपडेट करें</small></div><span class="badge">NEW</span></div>
+
+<div class="section"><h2>🎯 परीक्षा तैयारी</h2></div>
+<div class="grid">
+<div class="card" onclick="showPage('exams')"><div class="emoji">🚆</div><b>NTPC</b><small>पद • पात्रता • तैयारी</small></div>
+<div class="card" onclick="showPage('exams')"><div class="emoji">🚉</div><b>GROUP D</b><small>पैटर्न • सिलेबस</small></div>
+<div class="card" onclick="showPage('exams')"><div class="emoji">⚙️</div><b>ALP / TECH.</b><small>परीक्षा जानकारी</small></div>
+<div class="card" onclick="showPage('study')"><div class="emoji">√</div><b>RAILWAY MATHS</b><small>अध्याय • प्रश्न</small></div>
+<div class="card" onclick="showPage('study')"><div class="emoji">🧠</div><b>REASONING</b><small>ट्रिक • अभ्यास</small></div>
+<div class="card" onclick="showPage('study')"><div class="emoji">🌎</div><b>GK / GS</b><small>सामान्य ज्ञान</small></div>
+<div class="card" onclick="showPage('updates')"><div class="emoji">📰</div><b>CURRENT</b><small>दैनिक अपडेट</small></div>
+<div class="card" onclick="showPage('pdf')"><div class="emoji">📄</div><b>PDF NOTES</b><small>नोट्स</small></div>
+<div class="card" onclick="showPage('mock')"><div class="emoji">📝</div><b>MOCK TEST</b><small>अपना स्तर जाँचें</small></div>
+</div>
+
+<div class="section"><h2>📊 आपकी तैयारी</h2></div>
+<div class="stats"><div class="stat"><b>0</b><small>टेस्ट</small></div><div class="stat"><b>0</b><small>सही उत्तर</small></div><div class="stat"><b>0%</b><small>औसत स्कोर</small></div></div>
+
+<div class="section"><h2>🔥 आज का क्विज</h2><button onclick="showPage('mock')">और खेलें ›</button></div>
+<div class="quiz"><b>प्रश्न: भारत में पहली यात्री ट्रेन किन स्थानों के बीच चली थी?</b><div class="options">
+<button class="opt" onclick="answer(this,false)">A. दिल्ली – आगरा</button><button class="opt" onclick="answer(this,true)">B. बोरीबंदर – ठाणे</button><button class="opt" onclick="answer(this,false)">C. चेन्नई – बेंगलुरु</button><button class="opt" onclick="answer(this,false)">D. हावड़ा – पटना</button>
+</div><p id="result" class="hidden"></p></div>
+<div class="footer-note"><strong>रेलवे वाला</strong><br>सही जानकारी • सही दिशा • पक्की तैयारी</div>
+</main>
+
+<main id="exams" class="page hidden"><h1 class="page-title">🚆 रेलवे परीक्षाएँ</h1><div class="list">
+<div class="listitem"><div class="i">🚆</div><div><b>RRB NTPC</b><small>पात्रता, सिलेबस, परीक्षा पैटर्न और तैयारी</small></div></div>
+<div class="listitem"><div class="i">🚉</div><div><b>RRB Group D</b><small>सिलेबस, विषयवार अभ्यास और PYQ</small></div></div>
+<div class="listitem"><div class="i">⚙️</div><div><b>ALP / Technician</b><small>योग्यता और परीक्षा की जानकारी</small></div></div>
+<div class="listitem"><div class="i">🧑‍💼</div><div><b>Railway Jobs Guide</b><small>पद, काम और करियर जानकारी</small></div></div></div></main>
+
+<main id="study" class="page hidden"><h1 class="page-title">📚 स्टडी सेक्शन</h1><input class="search" placeholder="Topic खोजें..." oninput="filterList(this.value)">
+<div id="topics" class="list">
+<div class="listitem"><div class="i">√</div><div><b>Railway Maths</b><small>संख्या पद्धति • LCM-HCF • प्रतिशत • लाभ-हानि • समय-कार्य</small></div></div>
+<div class="listitem"><div class="i">🧠</div><div><b>Reasoning</b><small>समानता • श्रृंखला • कोडिंग • दिशा • रक्त संबंध</small></div></div>
+<div class="listitem"><div class="i">🌎</div><div><b>GK / GS</b><small>भारत • इतिहास • भूगोल • विज्ञान • रेलवे GK</small></div></div>
+<div class="listitem"><div class="i">📰</div><div><b>Current Affairs</b><small>दैनिक और परीक्षा उपयोगी करेंट अफेयर्स</small></div></div></div></main>
+
+<main id="pdf" class="page hidden"><h1 class="page-title">📄 PDF Notes</h1><div class="list">
+<div class="listitem"><div class="i">📕</div><div><b>Railway Maths Notes</b><small>Concept + Formula + Short Trick</small></div><button class="iconbtn" onclick="alert('यहाँ आपकी PDF जोड़ी जा सकती है।')">↗</button></div>
+<div class="listitem"><div class="i">📘</div><div><b>Reasoning Notes</b><small>Topic-wise अभ्यास</small></div></div>
+<div class="listitem"><div class="i">📗</div><div><b>GK / GS Notes</b><small>परीक्षा उपयोगी सामग्री</small></div></div></div></main>
+
+<main id="mock" class="page hidden"><h1 class="page-title">📝 Mock Test</h1><div class="quiz"><b>Q1. 25% of 240 कितना होगा?</b><div class="options"><button class="opt" onclick="mockAns(this,false)">A. 40</button><button class="opt" onclick="mockAns(this,true)">B. 60</button><button class="opt" onclick="mockAns(this,false)">C. 80</button><button class="opt" onclick="mockAns(this,false)">D. 90</button></div><p id="mockresult"></p></div></main>
+
+<main id="updates" class="page hidden"><h1 class="page-title">🔔 लेटेस्ट अपडेट</h1><div class="notice"><div>📢</div><div><b>Railway Recruitment Updates</b><small>किसी भी भर्ती की तारीख, पद और पात्रता बताने से पहले आधिकारिक RRB नोटिस जाँचें।</small></div></div><div class="footer-note">यह सेक्शन आपके वास्तविक अपडेट्स जोड़ने के लिए तैयार है।</div></main>
+
+<main id="youtube" class="page hidden"><h1 class="page-title">▶️ YouTube Videos</h1><div class="listitem"><div class="i">▶️</div><div style="flex:1"><b>रेलवे वाला YouTube चैनल</b><small>रेलवे भर्ती, Maths, परीक्षा और करियर वीडियो</small></div><button class="cta" onclick="window.open('https://youtube.com/@railwaywala09','_blank')">देखें</button></div></main>
+
+<main id="profile" class="page hidden"><h1 class="page-title">👤 प्रोफाइल</h1><div class="notice"><div style="font-size:40px">🚆</div><div><b>Railway Wala Student</b><small>आपकी तैयारी का सफर</small></div></div><div class="list" style="margin-top:12px"><div class="listitem">🔖 Bookmarks <span style="margin-left:auto">›</span></div><div class="listitem">⬇️ My Downloads <span style="margin-left:auto">›</span></div><div class="listitem">⚙️ Settings <span style="margin-left:auto">›</span></div></div></main>
+
+<nav class="bottom">
+<button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+<button class="nav" data-page="exams" onclick="showPage('exams')"><span>🚆</span>Exams</button>
+<button class="nav" data-page="study" onclick="showPage('study')"><span>📖</span>Study</button>
+<button class="nav" data-page="mock" onclick="showPage('mock')"><span>📝</span>Mock Test</button>
+<button class="nav" data-page="profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
+</nav>
+</div>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function answer(btn,ok){document.querySelectorAll('.quiz .opt').forEach(x=>x.disabled=true);btn.classList.add(ok?'correct':'wrong');let r=document.getElementById('result');r.classList.remove('hidden');r.textContent=ok?'✅ सही उत्तर!':'❌ गलत उत्तर। सही उत्तर: बोरीबंदर – ठाणे';r.style.color=ok?'#16864a':'#d62828'}
+function mockAns(btn,ok){document.querySelectorAll('#mock .opt').forEach(x=>x.disabled=true);btn.classList.add(ok?'correct':'wrong');document.getElementById('mockresult').textContent=ok?'✅ सही!':'❌ सही उत्तर: 60';}
+function filterList(v){v=v.toLowerCase();document.querySelectorAll('#topics .listitem').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(v)?'flex':'none')}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}
+</script>
+</body></html>

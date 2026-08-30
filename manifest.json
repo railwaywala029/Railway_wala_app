@@ -1,0 +1,10 @@
+{
+  "name": "रेलवे वाला",
+  "short_name": "रेलवे वाला",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1f3a",
+  "lang": "hi",
+  "description": "Railway exams, study material, mock tests and updates."
+}
