@@ -522,223 +522,266 @@ main{
 
 
 <script>
-
 const questions = [
-
-{
-q:"25% of 240 कितना होगा?",
-options:["40","60","80","90"],
-answer:1
-},
-
-{
-q:"यदि 5 + 7 = ?",
-options:["10","11","12","13"],
-answer:2
-},
-
-{
-q:"भारत की राजधानी कौन सी है?",
-options:["मुंबई","जयपुर","नई दिल्ली","कोलकाता"],
-answer:2
-},
-
-{
-q:"रेलवे का मुख्यालय कहाँ स्थित है?",
-options:["नई दिल्ली","मुंबई","चेन्नई","जयपुर"],
-answer:0
-},
-
-{
-q:"100 का 10% कितना होगा?",
-options:["5","10","20","25"],
-answer:1
-}
-
+  {
+    q: "25% of 240 कितना होगा?",
+    options: ["40", "60", "80", "90"],
+    answer: 1
+  },
+  {
+    q: "5 + 7 = ?",
+    options: ["10", "11", "12", "13"],
+    answer: 2
+  },
+  {
+    q: "भारत की राजधानी कौन सी है?",
+    options: ["मुंबई", "जयपुर", "नई दिल्ली", "कोलकाता"],
+    answer: 2
+  },
+  {
+    q: "100 का 15% कितना होगा?",
+    options: ["10", "15", "20", "25"],
+    answer: 1
+  },
+  {
+    q: "एक ट्रेन 60 km/h की गति से चलती है। 2 घंटे में कितनी दूरी तय करेगी?",
+    options: ["100 km", "120 km", "140 km", "160 km"],
+    answer: 1
+  },
+  {
+    q: "12 × 8 = ?",
+    options: ["86", "96", "106", "108"],
+    answer: 1
+  },
+  {
+    q: "भारत में पहली यात्री ट्रेन कब चली थी?",
+    options: ["1853", "1860", "1875", "1885"],
+    answer: 0
+  },
+  {
+    q: "रेलवे में ALP का पूरा नाम क्या है?",
+    options: [
+      "Assistant Loco Pilot",
+      "Advanced Loco Pilot",
+      "Assistant Line Pilot",
+      "Automatic Loco Pilot"
+    ],
+    answer: 0
+  },
+  {
+    q: "3/4 को प्रतिशत में बदलने पर क्या होगा?",
+    options: ["50%", "60%", "75%", "80%"],
+    answer: 2
+  },
+  {
+    q: "144 का वर्गमूल क्या है?",
+    options: ["10", "11", "12", "14"],
+    answer: 2
+  }
 ];
 
-let currentQuestion=0;
-let score=0;
-let answered=false;
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
 
+function loadQuestion() {
 
-function showPage(id){
+  const quiz = document.getElementById("quizContainer");
 
-document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
-});
+  if (!quiz) return;
 
-const page=document.getElementById(id);
+  if (currentQuestion >= questions.length) {
+    finishTest();
+    return;
+  }
 
-if(page){
-  page.classList.add("active");
+  answered = false;
+
+  const data = questions[currentQuestion];
+
+  let html = `
+    <div class="quiz">
+      <div style="font-size:15px;color:#666;margin-bottom:8px;">
+        प्रश्न ${currentQuestion + 1} / ${questions.length}
+      </div>
+
+      <h3>Q${currentQuestion + 1}. ${data.q}</h3>
+
+      <div class="options">
+  `;
+
+  data.options.forEach((option, index) => {
+    html += `
+      <button class="option"
+        onclick="answerQuestion(${index})">
+        ${String.fromCharCode(65 + index)}. ${option}
+      </button>
+    `;
+  });
+
+  html += `
+      </div>
+
+      <div id="result" style="margin-top:15px;font-size:18px;"></div>
+
+      <button id="nextBtn"
+        onclick="nextQuestion()"
+        style="
+          display:none;
+          margin-top:15px;
+          width:100%;
+          padding:13px;
+          border:0;
+          border-radius:10px;
+          background:#0b1f3a;
+          color:white;
+          font-size:17px;
+          font-weight:bold;
+        ">
+        अगला प्रश्न ➡️
+      </button>
+    </div>
+  `;
+
+  quiz.innerHTML = html;
 }
 
-document.querySelectorAll(".nav").forEach(btn=>{
-  btn.classList.remove("active");
+function answerQuestion(index) {
 
-  if(btn.dataset.page===id){
-    btn.classList.add("active");
+  if (answered) return;
+
+  answered = true;
+
+  const data = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".option");
+  const result = document.getElementById("result");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+
+    if (i === data.answer) {
+      btn.style.background = "#dff5e5";
+      btn.style.border = "2px solid #16834a";
+    }
+  });
+
+  if (index === data.answer) {
+
+    score++;
+
+    buttons[index].style.background = "#dff5e5";
+    buttons[index].style.border = "2px solid #16834a";
+
+    result.innerHTML =
+      "✅ <b style='color:#16834a'>सही उत्तर!</b>";
+
+  } else {
+
+    buttons[index].style.background = "#ffe2e2";
+    buttons[index].style.border = "2px solid #d62828";
+
+    result.innerHTML =
+      "❌ <b style='color:#d62828'>गलत उत्तर!</b><br>" +
+      "सही उत्तर: <b>" + data.options[data.answer] + "</b>";
   }
-});
 
-window.scrollTo(0,0);
+  document.getElementById("nextBtn").style.display = "block";
+}
 
-if(id==="mock"){
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    finishTest();
+  }
+}
+
+function finishTest() {
+
+  const quiz = document.getElementById("quizContainer");
+
+  const percentage =
+    Math.round((score / questions.length) * 100);
+
+  let message = "";
+
+  if (percentage >= 80) {
+    message = "🏆 शानदार! आपकी तैयारी बहुत अच्छी है।";
+  } else if (percentage >= 50) {
+    message = "👍 अच्छी कोशिश! थोड़ी और तैयारी करें।";
+  } else {
+    message = "📚 और अभ्यास की जरूरत है। मेहनत जारी रखें!";
+  }
+
+  quiz.innerHTML = `
+    <div style="
+      text-align:center;
+      padding:25px 10px;
+    ">
+
+      <div style="font-size:55px;">🏆</div>
+
+      <h2>Mock Test पूरा हुआ!</h2>
+
+      <div style="
+        font-size:22px;
+        margin:20px 0;
+        font-weight:bold;
+      ">
+        आपका स्कोर
+      </div>
+
+      <div style="
+        font-size:42px;
+        font-weight:bold;
+        color:#0b1f3a;
+      ">
+        ${score} / ${questions.length}
+      </div>
+
+      <div style="
+        font-size:22px;
+        margin:10px;
+      ">
+        प्रतिशत: ${percentage}%
+      </div>
+
+      <p style="font-size:18px;">
+        ${message}
+      </p>
+
+      <button onclick="restartTest()"
+        style="
+          width:100%;
+          padding:14px;
+          border:0;
+          border-radius:10px;
+          background:#d62828;
+          color:white;
+          font-size:18px;
+          font-weight:bold;
+          margin-top:15px;
+        ">
+        🔄 फिर से टेस्ट दें
+      </button>
+
+    </div>
+  `;
+}
+
+function restartTest() {
+
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
   loadQuestion();
 }
 
-}
-
-
-function loadQuestion(){
-
-if(currentQuestion>=questions.length){
-  finishTest();
-  return;
-}
-
-const data=questions[currentQuestion];
-
-const container=document.getElementById("quizContainer");
-
-container.innerHTML=`
-
-<div class="quiz">
-
-<div class="question">
-Q${currentQuestion+1}. ${data.q}
-</div>
-
-${data.options.map((option,index)=>`
-
-<button class="option"
-onclick="selectAnswer(${index})">
-${String.fromCharCode(65+index)}. ${option}
-</button>
-
-`).join("")}
-
-<div id="answerResult" class="result"></div>
-
-</div>
-
-`;
-
-answered=false;
-
-}
-
-
-function selectAnswer(index){
-
-if(answered) return;
-
-answered=true;
-
-const data=questions[currentQuestion];
-
-const buttons=document.querySelectorAll(".option");
-
-buttons.forEach((button,i)=>{
-
-button.disabled=true;
-
-if(i===data.answer){
-  button.classList.add("correct");
-}
-
-if(i===index && index!==data.answer){
-  button.classList.add("wrong");
-}
-
-});
-
-const result=document.getElementById("answerResult");
-
-if(index===data.answer){
-
-score++;
-
-result.innerHTML="✅ सही!";
-
-}else{
-
-result.innerHTML="❌ गलत! सही उत्तर: "+
-data.options[data.answer];
-
-}
-
-setTimeout(()=>{
-
-currentQuestion++;
-
 loadQuestion();
-
-},900);
-
-}
-
-
-function finishTest(){
-
-document.getElementById("quizContainer").innerHTML="";
-
-const scoreBox=document.getElementById("scoreBox");
-
-scoreBox.classList.remove("hidden");
-
-document.getElementById("scoreText").innerText=
-score+" / "+questions.length;
-
-let message="";
-
-if(score===questions.length){
-  message="🎉 शानदार! सभी उत्तर सही हैं।";
-}
-else if(score>=3){
-  message="👍 बहुत अच्छा! थोड़ी और तैयारी करें।";
-}
-else{
-  message="📚 और अभ्यास की जरूरत है। मेहनत जारी रखें!";
-}
-
-document.getElementById("scoreMessage").innerText=message;
-
-}
-
-
-function restartTest(){
-
-currentQuestion=0;
-score=0;
-
-document.getElementById("scoreBox")
-.classList.add("hidden");
-
-loadQuestion();
-
-}
-
-
-function filterStudy(value){
-
-value=value.toLowerCase();
-
-document.querySelectorAll("#studyList .listitem")
-.forEach(item=>{
-
-item.style.display=
-item.innerText.toLowerCase().includes(value)
-?"block":"none";
-
-});
-
-}
-
-
-restartTest();
-
 </script>
 
 </body>
